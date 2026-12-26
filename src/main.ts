@@ -6,7 +6,6 @@
 const serviceCardModule = require("./ui/servicecard.ui.js");
 const aboutModule = require("./ui/about.ui.js");
 const ServiceCardScreen = serviceCardModule.default || serviceCardModule.ServiceCardScreen;
-const AboutScreen = aboutModule.default || aboutModule.AboutScreen;
 
 exports.registerToolPkg = function () {
   ToolPkg.registerXmlRenderPlugin({
@@ -19,7 +18,7 @@ exports.registerToolPkg = function () {
     ToolPkg.registerToolboxUiModule({
       id: "servicecard_about_ui",
       runtime: "compose_dsl",
-      screen: AboutScreen,
+      screen: "dist/ui/about.ui.js",
       title: {
         zh: "关于服务卡片",
         en: "About Service Card"

@@ -17,7 +17,7 @@
     "en": "Service card that works across all platforms. Enrich your AI output and let simple service cards replace boring verbal descriptions."
   },
   "logo": "servicecard_logo",
-  "enabled_by_default": true,
+  "enabledByDefault": true,
   "subpackages": [
     {
       "id": "notice",

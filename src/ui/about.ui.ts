@@ -3,6 +3,7 @@ declare const ToolPkg: any;
 declare const Tools: any;
 declare const Android: any;
 declare const Intent: any;
+declare const IntentAction: any;
 
 // ====================== 版本号 ======================
 const version = "1.4.2";
@@ -268,7 +269,6 @@ async function AboutScreen(ctx: any): Promise<any> {
     cover
   ]);
 
-  // logoico 图标（失败回退 M3 图标）
   const fallbackLogo = ctx.UI.Surface({
     width: 56,
     height: 56,
@@ -304,7 +304,6 @@ async function AboutScreen(ctx: any): Promise<any> {
       : fallbackLogo
   ]);
 
-  // xclc 图标（失败回退 M3 图标）
   const fallbackTeam = ctx.UI.Surface({
     width: 48,
     height: 48,
@@ -343,22 +342,32 @@ async function AboutScreen(ctx: any): Promise<any> {
   // 跨平台打开外部链接
   const openExternalUrl = async (url: string) => {
     try {
-      // OP1 / Android 宿主：优先使用 Intent 打开系统浏览器
-      if (typeof Android !== "undefined" && typeof Intent !== "undefined" && Android.Intent) {
-        try {
-          const intent = new Intent(Intent.ACTION_VIEW, Android.Uri.parse(url));
-          Android.getCurrentActivity().startActivity(intent);
-          return;
-        } catch (_) {
-          // 继续尝试其他方式
-        }
-      }
-      // 部分宿主可能暴露 ctx.openUrl
+      // OP2 / 跨平台宿主：若暴露 ctx.openUrl 优先使用
       if (ctx && typeof (ctx as any).openUrl === "function") {
         await (ctx as any).openUrl(url);
         return;
       }
-      // 降级：提示用户手动打开
+
+      // OP1 / Android：全局 Intent 打开系统浏览器
+      if (typeof Intent !== "undefined") {
+        try {
+          const action =
+            (typeof IntentAction !== "undefined" && (IntentAction as any).ACTION_VIEW) ||
+            (Intent as any).ACTION_VIEW ||
+            "android.intent.action.VIEW";
+
+          const data = (typeof Android !== "undefined" && Android.Uri && typeof Android.Uri.parse === "function")
+            ? Android.Uri.parse(url)
+            : url;
+
+          const intent = new (Intent as any)(action, data);
+          if (typeof Android !== "undefined" && typeof Android.getCurrentActivity === "function") {
+            Android.getCurrentActivity().startActivity(intent);
+            return;
+          }
+        } catch (_) {}
+      }
+
       if (ctx && typeof ctx.showToast === "function") {
         await ctx.showToast("请在浏览器中打开：" + url);
       }
@@ -369,12 +378,11 @@ async function AboutScreen(ctx: any): Promise<any> {
     }
   };
 
-  return ctx.UI.Column({
-    fillMaxWidth: true,
+  return ctx.UI.LazyColumn({
+    fillMaxSize: true,
     spacing: 12,
     padding: 16
   }, [
-    // 页面标题
     ctx.UI.Row({
       fillMaxWidth: true,
       verticalAlignment: "center"
@@ -389,7 +397,6 @@ async function AboutScreen(ctx: any): Promise<any> {
       })
     ]),
 
-    // 头图 + 图标/标题/描述 卡片
     ctx.UI.Card({
       modifier: ctx.Modifier.fillMaxWidth(),
       containerColor: c.surface,
@@ -547,7 +554,7 @@ async function AboutScreen(ctx: any): Promise<any> {
             contentAlignment: "center"
           }, [
             ctx.UI.Icon({
-              name: "code",
+              name: "public",
               tint: c.onPrimaryContainer,
               size: 22
             })
