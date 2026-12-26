@@ -20,3 +20,5 @@
 
 该项目基于 MIT 协议开源。
 开源仓库：[https://github.com/serveryyswys/servicecard](https://github.com/serveryyswys/servicecard)
+
+[![星辰落锤](https://image.resource.xclcs.top/card-color.svg)](https://www.serveryyswys.top/)
