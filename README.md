@@ -10,6 +10,8 @@
 ## 项目简介
 本项目是一个为 Operit AI 开发的跨平台 ToolPkg 插件。它拦截 AI 回复中的 `<servicecard>` XML 标签，解析其内部的 JSON 数据，并通过 Compose DSL 渲染成符合 Material 3 规范的精美 UI 卡片。
 
+[![前往辰锤资源中心](https://image.resource.xclcs.top/download-cch-zh.svg)](https://www.serveryyswys.top/download/detail/servicecard)
+
 ## 技术架构
 - **渲染引擎**：Operit Compose DSL
 - **模块规范**：CommonJS（纯手工挂载 `exports`，兼容 OP1/OP2 的 QuickJS 运行时）
@@ -21,5 +23,4 @@
 该项目基于 MIT 协议开源。
 开源仓库：[https://github.com/serveryyswys/servicecard](https://github.com/serveryyswys/servicecard)
 
-[![前往辰锤资源中心](https://image.resource.xclcs.top/download-cch-zh.svg)](https://www.serveryyswys.top/download/detail/servicecard)
 [![星辰落锤](https://image.resource.xclcs.top/card-color.svg?v=3)](https://www.serveryyswys.top/)
