@@ -21,4 +21,5 @@
 该项目基于 MIT 协议开源。
 开源仓库：[https://github.com/serveryyswys/servicecard](https://github.com/serveryyswys/servicecard)
 
+[![前往辰锤资源中心](https://image.resource.xclcs.top/download-cch-zh.svg)](https://www.serveryyswys.top/download/detail/servicecard)
 [![星辰落锤](https://image.resource.xclcs.top/card-color.svg?v=3)](https://www.serveryyswys.top/)
